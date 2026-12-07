@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VAARU SANCTUARY — Island Guesthouse Film | Maldives</title>
+  <title>VAARU SANCTUARY — Full-Screen Guesthouse Film</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --stone: #1c1815;
-      --cream: #f6f2ea;
-      --warm-wood: #6b4c35;
-      --gold: #e6c688;
-      --muted: #ded6c8;
-      --line: rgba(246, 242, 234, 0.16);
-      --line-dark: rgba(28, 24, 21, 0.14);
+      --sand-bg: #f5efe3;
+      --ink: #1b1512;
+      --lagoon: #13b8b2;
+      --lagoon-deep: #085c66;
+      --gold: #e4b65c;
+      --terracotta: #b85d3b;
+      --palm: #1e593b;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -23,701 +23,663 @@
     html { scroll-behavior: auto; }
 
     body {
-      background: var(--stone);
-      color: var(--cream);
+      background: #0c171a;
+      color: #fffdf8;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
-      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
     .serif { font-family: 'Cormorant Garamond', serif; }
 
-    /* Minimal Top Bar matching video_1.mp4 */
+    /* Top Bar matching video_2.mp4 */
     header {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
-      height: 62px;
-      padding: 0 4.5vw;
+      height: 64px;
+      padding: 0 4vw;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      background: rgba(24, 20, 17, 0.52);
+      background: rgba(10, 20, 24, 0.52);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .top-nav {
+    .nav-links {
       display: flex;
-      gap: 22px;
-      font-size: 9.5px;
-      font-weight: 500;
+      gap: 20px;
+      font-size: 10px;
+      font-weight: 600;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--cream);
+      color: #fffdf8;
     }
-    .top-nav a { color: inherit; text-decoration: none; opacity: 0.88; transition: opacity 0.2s; }
-    .top-nav a:hover { opacity: 1; color: var(--gold); }
+    .nav-links a { color: inherit; text-decoration: none; opacity: 0.9; }
+    .nav-links a:hover { color: var(--gold); }
 
-    .top-brand {
+    .brand-center {
       text-align: center;
       text-decoration: none;
-      color: var(--cream);
+      color: #fffdf8;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: 0.24em;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
     }
 
-    .top-actions {
+    .header-right {
       display: flex;
       justify-content: flex-end;
       align-items: center;
       gap: 10px;
     }
-    .movie-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--cream);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding: 7px 12px;
-      border-radius: 2px;
-      cursor: pointer;
-    }
-    .movie-btn.active {
-      background: var(--gold);
-      color: var(--stone);
-      border-color: var(--gold);
-    }
-    .top-book {
-      background: var(--cream);
-      color: var(--stone);
+    .auto-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fffdf8;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       font-size: 9.5px;
       font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .auto-btn.on {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+    .book-btn {
+      background: #fffdf8;
+      color: var(--ink);
+      font-size: 9.5px;
+      font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       padding: 8px 15px;
+      border-radius: 3px;
       text-decoration: none;
-      border-radius: 2px;
     }
 
-    /* =====================================================================
-       MOVIE SEQUENCE 1: DOORWAY -> SUNLIT LOUNGE -> PALM POOL -> HORIZON
-       (Inspired directly by video_1.mp4)
-       ===================================================================== */
-    .villa-movie-stage {
+    /* FULL-SCREEN MOVIE TIMELINE */
+    .full-movie-track {
       position: relative;
-      height: 340vh;
-      background: #14100e;
+      height: 620vh;
+      width: 100%;
     }
-    .villa-sticky {
+    .full-movie-screen {
       position: sticky;
       top: 0;
+      width: 100vw;
       height: 100vh;
-      width: 100%;
       overflow: hidden;
-      display: grid;
-      place-items: center;
+      perspective: 1200px;
     }
-
-    .movie-frame {
-      position: relative;
+    #movieStageCanvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      overflow: hidden;
+      display: block;
     }
 
-    /* Shot 0: Grand Entrance / Courtyard Facade */
-    .shot-facade {
-      position: absolute;
-      inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1900&q=88');
-      background-size: cover;
-      background-position: center;
-      transform: scale(calc(1.04 + min(1, var(--m, 0) * 3.5) * 0.45));
-      opacity: calc(1 - max(0, (var(--m, 0) - 0.16) * 5.5));
-      will-change: transform, opacity;
-    }
-
-    /* Shot 1: Walking through open wood doorway into sunlit lounge ("Welcome.") */
-    .shot-lounge {
-      position: absolute;
-      inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1900&q=88');
-      background-size: cover;
-      background-position: center;
-      transform: scale(calc(0.88 + max(0, (var(--m, 0) - 0.12) * 1.15)));
-      opacity: calc(min(1, max(0, (var(--m, 0) - 0.10) * 5)) * (1 - max(0, (var(--m, 0) - 0.44) * 4.5)));
-      will-change: transform, opacity;
-    }
-
-    /* Shot 2: Gliding out toward turquoise pool & palm trees ("Here you won't count the days.") */
-    .shot-pool {
-      position: absolute;
-      inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1900&q=88');
-      background-size: cover;
-      background-position: center;
-      transform: scale(calc(0.92 + max(0, (var(--m, 0) - 0.38) * 0.85)));
-      opacity: calc(min(1, max(0, (var(--m, 0) - 0.36) * 4.5)) * (1 - max(0, (var(--m, 0) - 0.72) * 4.5)));
-      will-change: transform, opacity;
-    }
-
-    /* Shot 3: Open tropical lagoon & white island sand */
-    .shot-lagoon {
-      position: absolute;
-      inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1573843981883-06b0d12ffa22?auto=format&fit=crop&w=1900&q=88');
-      background-size: cover;
-      background-position: center;
-      transform: scale(calc(1.08 - max(0, (var(--m, 0) - 0.66) * 0.25)));
-      opacity: max(0, min(1, (var(--m, 0) - 0.65) * 4.2));
-      will-change: transform, opacity;
-    }
-
-    .movie-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: radial-gradient(circle at 50% 50%, rgba(16, 12, 10, 0.12) 0%, rgba(16, 12, 10, 0.56) 100%);
+    /* Full-screen Typography & Interactive Chapter HUD */
+    .cinema-hud {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      padding: 86px 5vw 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       pointer-events: none;
     }
-
-    /* Center Italic Film Titles like video_1.mp4 */
-    .film-title-layer {
-      position: relative;
-      z-index: 4;
-      text-align: center;
-      padding: 0 24px;
-      max-width: 820px;
+    .chapter-pill {
+      align-self: flex-start;
+      background: rgba(10, 20, 24, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
-    .film-italic-line {
-      font-size: clamp(3rem, 7.2vw, 5.6rem);
+    .center-cinema-title {
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .cinema-italic {
+      font-size: clamp(3.2rem, 8vw, 6.4rem);
       font-style: italic;
       font-weight: 400;
-      line-height: 1.04;
-      color: #ffffff;
-      text-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.45s var(--ease), transform 0.65s var(--ease);
-    }
-    .film-italic-line.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .scroll-cue-bottom {
-      position: absolute;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 5;
-      font-size: 9px;
-      letter-spacing: 0.34em;
-      text-transform: uppercase;
-      color: var(--cream);
-      opacity: 0.85;
-    }
-
-    /* =====================================================================
-       SEQUENCE 2: ROOMS, ACTIVITIES, FOOD & SERVICES (Cream Editorial Showcase)
-       ===================================================================== */
-    .guest-directory-sec {
-      background: var(--cream);
-      color: var(--stone);
-      padding: 96px 5vw;
-    }
-    .dir-top {
-      max-width: 1160px;
-      margin: 0 auto 42px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .dir-kicker {
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--warm-wood);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .dir-heading {
-      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-      font-weight: 400;
       line-height: 1.02;
-      color: var(--stone);
+      color: #ffffff;
+      text-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      margin-bottom: 12px;
+    }
+    .cinema-sub {
+      font-size: clamp(0.95rem, 1.5vw, 1.18rem);
+      color: #fffdf8;
+      font-weight: 300;
+      max-width: 620px;
+      margin: 0 auto 20px;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     }
 
-    .category-tabs {
+    /* Full-screen Interactive Drawer for Rooms / Activities / Food / Services */
+    .fullscreen-details-bar {
+      pointer-events: auto;
+      background: rgba(14, 24, 28, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(14px);
+      border-radius: 14px;
+      padding: 16px 20px;
       display: flex;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
       flex-wrap: wrap;
     }
-    .cat-tab {
-      background: transparent;
-      color: var(--stone);
-      border: 1px solid var(--line-dark);
-      padding: 9px 16px;
+    .detail-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dtab {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fffdf8;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
-    .cat-tab.active {
-      background: var(--stone);
-      color: var(--cream);
-      border-color: var(--stone);
+    .dtab.active {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
     }
-
-    .dir-layout {
-      max-width: 1160px;
-      margin: 0 auto;
+    .detail-cards-strip {
       display: grid;
-      grid-template-columns: 1.55fr 0.85fr;
-      gap: 30px;
-      align-items: start;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 12px;
+      flex: 1 1 520px;
     }
-
-    .offerings-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-    .offer-card {
-      background: #fffdf9;
-      border: 1px solid var(--line-dark);
+    .mini-offer {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 12px 28px rgba(28, 24, 21, 0.05);
-      transition: transform 0.4s var(--ease);
-    }
-    .offer-card:hover { transform: translateY(-5px); }
-    .offer-img {
-      height: 196px;
-      overflow: hidden;
-      position: relative;
-    }
-    .offer-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.75s var(--ease);
-    }
-    .offer-card:hover .offer-img img { transform: scale(1.06); }
-    .offer-cat-tag {
-      position: absolute;
-      top: 10px; left: 10px;
-      background: rgba(28, 24, 21, 0.82);
-      color: var(--cream);
-      font-size: 9px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 2px;
-    }
-    .offer-body {
-      padding: 18px 20px 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .offer-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .offer-price { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 600; color: var(--warm-wood); }
-    .offer-desc { font-size: 12px; color: #5b5149; margin-top: 4px; }
-    .add-stay-btn {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 4px;
-      border: 1px solid var(--stone);
-      background: transparent;
-      color: var(--stone);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-    .add-stay-btn.picked {
-      background: var(--stone);
-      color: var(--cream);
-    }
-
-    /* Direct WhatsApp Stay Brief */
-    .stay-brief-card {
-      background: var(--stone);
-      color: var(--cream);
-      border-radius: 10px;
-      padding: 26px;
-      position: sticky;
-      top: 84px;
-      box-shadow: 0 20px 44px rgba(28, 24, 21, 0.14);
-    }
-    .brief-items {
-      margin: 16px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      max-height: 240px;
-      overflow-y: auto;
-    }
-    .brief-item {
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.06);
-      font-size: 12px;
+      gap: 10px;
     }
-    .brief-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      margin-bottom: 16px;
+    .mini-offer strong { display: block; font-size: 12.5px; color: #fffdf8; }
+    .mini-offer small { display: block; font-size: 10.5px; color: #d5e2e6; }
+    .mini-offer button {
+      background: #fffdf8;
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .wa-brief-cta {
-      display: block;
-      text-align: center;
-      background: var(--cream);
-      color: var(--stone);
-      padding: 12px 18px;
+    .mini-offer button.added {
+      background: var(--lagoon);
+      color: #fff;
+    }
+    .wa-order-chip {
+      background: var(--gold);
+      color: var(--ink);
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 999px;
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 2px;
+      white-space: nowrap;
     }
-    .wa-brief-cta:hover { background: var(--gold); }
 
     @media (max-width: 900px) {
-      .top-nav { display: none; }
-      .dir-layout { grid-template-columns: 1fr; }
-      .offerings-grid { grid-template-columns: 1fr; }
-      .stay-brief-card { position: static; }
+      .nav-links { display: none; }
+      .detail-cards-strip { grid-template-columns: 1fr; }
+      .fullscreen-details-bar { padding: 12px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <nav class="top-nav">
-      <a href="#movie">Film</a>
-      <a href="#directory" onclick="setTab('all')">Rooms</a>
-      <a href="#directory" onclick="setTab('activities')">Activities</a>
-      <a href="#directory" onclick="setTab('food')">Food</a>
-      <a href="#directory" onclick="setTab('services')">Services</a>
+    <nav class="nav-links">
+      <a href="#movieTrack" onclick="jumpScene(0.05)">Entrance</a>
+      <a href="#movieTrack" onclick="jumpScene(0.28)">Pool &amp; Villa</a>
+      <a href="#movieTrack" onclick="jumpScene(0.52)">Rooms</a>
+      <a href="#movieTrack" onclick="jumpScene(0.76)">Activities</a>
     </nav>
 
-    <a class="top-brand" href="#movie">VAARU SANCTUARY</a>
+    <a class="brand-center" href="#movieTrack" onclick="jumpScene(0)">VAARU SANCTUARY</a>
 
-    <div class="top-actions">
-      <button id="movieToggle" class="movie-btn" type="button" onclick="toggleMoviePlay()">Auto Movie: Off</button>
-      <a class="top-book" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20stay%20at%20VAARU%20SANCTUARY." target="_blank">Book Stay</a>
+    <div class="header-right">
+      <button id="autoMovieBtn" class="auto-btn" type="button" onclick="toggleAuto()">Auto Movie: Off</button>
+      <a class="book-btn" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20stay%20at%20VAARU%20SANCTUARY." target="_blank">Book Stay</a>
     </div>
   </header>
 
-  <!-- 1. CONTINUOUS MOVIE ZOOM: FACADE -> SUNLIT LOUNGE -> PALM POOL -> LAGOON -->
-  <section id="movie" class="villa-movie-stage">
-    <div class="villa-sticky">
-      <div class="movie-frame" id="movieFrame" style="--m: 0;">
-        <div class="shot-facade"></div>
-        <div class="shot-lounge"></div>
-        <div class="shot-pool"></div>
-        <div class="shot-lagoon"></div>
-        <div class="movie-vignette"></div>
-      </div>
+  <main id="movieTrack" class="full-movie-track">
+    <div class="full-movie-screen">
+      <canvas id="movieStageCanvas"></canvas>
 
-      <div class="film-title-layer">
-        <div id="filmLine1" class="film-italic-line serif show">Welcome.</div>
-        <div id="filmLine2" class="film-italic-line serif" style="display:none;">Here you won't count the days.</div>
-        <div id="filmLine3" class="film-italic-line serif" style="display:none;">Rooms, sea &amp; island living.</div>
-      </div>
+      <div class="cinema-hud">
+        <div id="chapterPill" class="chapter-pill">01 / 06 • Aerial Atoll &amp; Lagoon</div>
 
-      <div class="scroll-cue-bottom">Scroll — Movie Sequence</div>
-    </div>
-  </section>
-
-  <!-- 2. ROOMS, ACTIVITIES, FOOD & SERVICES + DIRECT WHATSAPP BRIEF -->
-  <section id="directory" class="guest-directory-sec">
-    <div class="dir-top">
-      <div>
-        <div class="dir-kicker">Guesthouse Experience</div>
-        <h2 class="dir-heading serif">Rooms, Activities, Food &amp; Services</h2>
-      </div>
-
-      <div class="category-tabs" id="catTabs">
-        <button class="cat-tab active" data-cat="all" type="button" onclick="filterItems('all', this)">All</button>
-        <button class="cat-tab" data-cat="rooms" type="button" onclick="filterItems('rooms', this)">Rooms</button>
-        <button class="cat-tab" data-cat="activities" type="button" onclick="filterItems('activities', this)">Activities</button>
-        <button class="cat-tab" data-cat="food" type="button" onclick="filterItems('food', this)">Food</button>
-        <button class="cat-tab" data-cat="services" type="button" onclick="filterItems('services', this)">Services</button>
-      </div>
-    </div>
-
-    <div class="dir-layout">
-      <div class="offerings-grid" id="offeringsGrid"></div>
-
-      <aside class="stay-brief-card">
-        <div class="dir-kicker" style="color: var(--gold);">Direct WhatsApp Booking</div>
-        <h3 class="serif" style="font-size: 28px; font-weight: 400;">Your Stay Plan</h3>
-        <div class="brief-items" id="briefItems">
-          <div style="color: var(--muted); font-size: 12px;">Tap "Add to Stay" on any room, activity, meal, or service.</div>
+        <div class="center-cinema-title">
+          <h1 id="cinemaItalic" class="cinema-italic serif">Welcome.</h1>
+          <p id="cinemaSub" class="cinema-sub">Scroll to glide from the turquoise lagoon and thatched sanctuary straight through the villa, pool, rooms, and reef.</p>
         </div>
-        <div class="brief-total">
-          <span style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);">Total Estimate</span>
-          <span id="briefTotal" class="serif" style="font-size: 30px; font-weight: 600; color: var(--gold);">$0</span>
+
+        <div class="fullscreen-details-bar">
+          <div class="detail-tabs">
+            <button class="dtab active" data-tab="rooms" type="button" onclick="switchTab('rooms', this)">Rooms</button>
+            <button class="dtab" data-tab="activities" type="button" onclick="switchTab('activities', this)">Activities</button>
+            <button class="dtab" data-tab="food" type="button" onclick="switchTab('food', this)">Food</button>
+            <button class="dtab" data-tab="services" type="button" onclick="switchTab('services', this)">Services</button>
+          </div>
+
+          <div id="detailCardsStrip" class="detail-cards-strip"></div>
+
+          <a id="waStayChip" class="wa-order-chip" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20at%20VAARU%20SANCTUARY." target="_blank">
+            WhatsApp (<span id="bagCount">0</span> • $<span id="bagSum">0</span>)
+          </a>
         </div>
-        <a id="waStayLink" class="wa-brief-cta" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20stay%20at%20VAARU%20SANCTUARY." target="_blank">
-          Book via WhatsApp
-        </a>
-      </aside>
+      </div>
     </div>
-  </section>
+  </main>
 
   <script>
-    const movieSec = document.getElementById('movie');
-    const movieFrame = document.getElementById('movieFrame');
-    const line1 = document.getElementById('filmLine1');
-    const line2 = document.getElementById('filmLine2');
-    const line3 = document.getElementById('filmLine3');
+    const canvas = document.getElementById('movieStageCanvas');
+    const ctx = canvas.getContext('2d');
+    const track = document.getElementById('movieTrack');
 
-    let smoothScroll = window.scrollY;
-    let playingMovie = false;
-    let frameReq = null;
+    const pillEl = document.getElementById('chapterPill');
+    const italicEl = document.getElementById('cinemaItalic');
+    const subEl = document.getElementById('cinemaSub');
 
-    function toggleMoviePlay() {
-      playingMovie = !playingMovie;
-      const btn = document.getElementById('movieToggle');
-      btn.textContent = playingMovie ? 'Auto Movie: On' : 'Auto Movie: Off';
-      btn.classList.toggle('active', playingMovie);
-      if (playingMovie) runMovieLoop();
-    }
-
-    function updateMovieVisuals(m) {
-      movieFrame.style.setProperty('--m', m.toFixed(4));
-
-      line1.style.display = m < 0.36 ? 'block' : 'none';
-      line2.style.display = (m >= 0.36 && m < 0.68) ? 'block' : 'none';
-      line3.style.display = m >= 0.68 ? 'block' : 'none';
-
-      line1.classList.toggle('show', m < 0.34);
-      line2.classList.toggle('show', m >= 0.38 && m < 0.66);
-      line3.classList.toggle('show', m >= 0.70);
-    }
-
-    function runMovieLoop() {
-      cancelAnimationFrame(frameReq);
-      function step() {
-        const maxY = document.documentElement.scrollHeight - window.innerHeight;
-        if (playingMovie && window.scrollY < maxY - 2) {
-          window.scrollBy(0, 1.4);
-        } else if (playingMovie) {
-          playingMovie = false;
-          const btn = document.getElementById('movieToggle');
-          btn.textContent = 'Auto Movie: Off';
-          btn.classList.remove('active');
-        }
-
-        smoothScroll += (window.scrollY - smoothScroll) * 0.14;
-        const start = movieSec.offsetTop;
-        const span = Math.max(1, movieSec.offsetHeight - window.innerHeight);
-        const m = Math.min(Math.max((smoothScroll - start) / span, 0), 1);
-        updateMovieVisuals(m);
-
-        frameReq = requestAnimationFrame(step);
-      }
-      frameReq = requestAnimationFrame(step);
-    }
-
-    window.addEventListener('scroll', () => {
-      if (!playingMovie) {
-        smoothScroll = window.scrollY;
-        const start = movieSec.offsetTop;
-        const span = Math.max(1, movieSec.offsetHeight - window.innerHeight);
-        const m = Math.min(Math.max((smoothScroll - start) / span, 0), 1);
-        updateMovieVisuals(m);
-      }
-    }, { passive: true });
-
-    runMovieLoop();
-
-    const offerings = [
-      // ROOMS
-      {
-        id: 'garden-villa',
-        cat: 'rooms',
-        label: 'Room',
-        title: 'Courtyard Garden Suite',
-        desc: 'King bed, private terrace, rain shower & morning island breakfast.',
-        price: 145,
-        img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85'
-      },
-      {
-        id: 'beach-pavilion',
-        cat: 'rooms',
-        label: 'Room',
-        title: 'Beachfront Poolside Room',
-        desc: 'Direct access to the palm courtyard, pool deck & turquoise lagoon.',
-        price: 185,
-        img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85'
-      },
-      // ACTIVITIES
-      {
-        id: 'manta-snorkel',
-        cat: 'activities',
-        label: 'Activity',
-        title: 'Guided Reef & Snorkel Trip',
-        desc: 'Boat excursion to vibrant coral gardens with mask, fins & guide.',
-        price: 65,
-        img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=85'
-      },
-      {
-        id: 'sandbank-picnic',
-        cat: 'activities',
-        label: 'Activity',
-        title: 'Private Sandbank & Sunset Cruise',
-        desc: 'White-sand island stop with calm lagoon swimming & golden-hour return.',
-        price: 110,
-        img: 'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=1000&q=85'
-      },
-      // FOOD
-      {
-        id: 'maldivian-breakfast',
-        cat: 'food',
-        label: 'Food',
-        title: 'Mas Huni & Coastal Breakfast',
-        desc: 'Fresh tuna, grated coconut, roshi, tropical fruit & island coffee.',
-        price: 22,
-        img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=85'
-      },
-      {
-        id: 'reef-grill-dinner',
-        cat: 'food',
-        label: 'Food',
-        title: 'Evening Reef Grill Dinner',
-        desc: 'Grilled ocean catch, aromatic island spices, sides & dessert.',
-        price: 48,
-        img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85'
-      },
-      // SERVICES
-      {
-        id: 'speedboat-transfer',
-        cat: 'services',
-        label: 'Service',
-        title: 'Speedboat Transfer (Return)',
-        desc: 'Coordinated arrival and departure transfer with luggage assistance.',
-        price: 85,
-        img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1000&q=85'
-      },
-      {
-        id: 'laundry-concierge',
-        cat: 'services',
-        label: 'Service',
-        title: 'Same-Day Laundry & Dive Gear Rinse',
-        desc: 'Fresh resort laundry plus freshwater gear washing after ocean trips.',
-        price: 18,
-        img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85'
-      }
+    const scenes = [
+      { pill: '01 / 06 • Aerial Sanctuary & Lagoon', title: 'Welcome.', sub: 'Crystal-clear turquoise water, white coral sand, palms, and thatched sanctuary roofs.' },
+      { pill: '02 / 06 • Grand Entrance Zoom', title: 'Step Inside.', sub: 'Zooming through the open architectural doorway into sunlit island living.' },
+      { pill: '03 / 06 • Pool & Palm Courtyard', title: "Here you won't count the days.", sub: 'A calm turquoise pool framed by swaying palms, loungers, and open ocean air.' },
+      { pill: '04 / 06 • Coastal Suites & Rooms', title: 'Rest by the Tide.', sub: 'Airy timber-and-stone rooms with warm evening lighting and lagoon views.' },
+      { pill: '05 / 06 • Reef & Lagoon Activities', title: 'Out on the Water.', sub: 'Sandbank picnics, guided snorkeling, manta trips, and sunset boat rides.' },
+      { pill: '06 / 06 • Island Food & Services', title: 'Taste & Unwind.', sub: 'Fresh catch dinners, island breakfast, speedboat transfers, and laundry care.' }
     ];
 
-    const selectedStay = new Map();
-    const gridEl = document.getElementById('offeringsGrid');
-    const briefItemsEl = document.getElementById('briefItems');
-    const briefTotalEl = document.getElementById('briefTotal');
-    const waStayLink = document.getElementById('waStayLink');
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let autoPlay = false;
+    let pointerX = 0;
+    let pointerY = 0;
 
-    function syncStayBrief() {
-      if (selectedStay.size === 0) {
-        briefItemsEl.innerHTML = '<div style="color: var(--muted); font-size: 12px;">Tap "Add to Stay" on any room, activity, meal, or service.</div>';
-        briefTotalEl.textContent = '$0';
-        waStayLink.href = 'https://wa.me/9607725955?text=' + encodeURIComponent('Assalaamu Alaikum! I would like to book a stay at VAARU SANCTUARY.');
-        return;
-      }
-      let total = 0;
-      const lines = [];
-      briefItemsEl.innerHTML = '';
-      selectedStay.forEach((item) => {
-        total += item.price;
-        lines.push(`- ${item.title} ($${item.price})`);
-        const row = document.createElement('div');
-        row.className = 'brief-item';
-        row.innerHTML = `<span>${item.title}</span><strong style="color: var(--gold);">$${item.price}</strong>`;
-        briefItemsEl.appendChild(row);
-      });
-      briefTotalEl.textContent = `$${total}`;
-      const msg = `Assalaamu Alaikum! I would like to book at VAARU SANCTUARY:\n${lines.join('\n')}\nTotal Estimate: $${total}`;
-      waStayLink.href = `https://wa.me/9607725955?text=${encodeURIComponent(msg)}`;
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
 
-    offerings.forEach((item) => {
-      const card = document.createElement('article');
-      card.className = 'offer-card';
-      card.dataset.cat = item.cat;
-      card.innerHTML = `
-        <div class="offer-img">
-          <img src="${item.img}" alt="${item.title}" />
-          <span class="offer-cat-tag">${item.label}</span>
-        </div>
-        <div class="offer-body">
-          <div>
-            <div class="offer-head">
-              <h3 class="serif" style="font-size: 22px; font-weight: 500;">${item.title}</h3>
-              <span class="offer-price">$${item.price}</span>
-            </div>
-            <p class="offer-desc">${item.desc}</p>
-          </div>
-          <button class="add-stay-btn" type="button">Add to Stay</button>
-        </div>
-      `;
-
-      const btn = card.querySelector('.add-stay-btn');
-      btn.addEventListener('click', () => {
-        if (selectedStay.has(item.id)) {
-          selectedStay.delete(item.id);
-          btn.textContent = 'Add to Stay';
-          btn.classList.remove('picked');
-        } else {
-          selectedStay.set(item.id, item);
-          btn.textContent = 'Added ✓';
-          btn.classList.add('picked');
-        }
-        syncStayBrief();
-      });
-
-      gridEl.appendChild(card);
+    window.addEventListener('pointermove', (e) => {
+      pointerX = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
+      pointerY = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
     });
 
-    function filterItems(cat, tabEl) {
-      document.querySelectorAll('.cat-tab').forEach((t) => t.classList.remove('active'));
-      if (tabEl) tabEl.classList.add('active');
-      document.querySelectorAll('.offer-card').forEach((card) => {
-        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    function toggleAuto() {
+      autoPlay = !autoPlay;
+      const btn = document.getElementById('autoMovieBtn');
+      btn.textContent = autoPlay ? 'Auto Movie: On' : 'Auto Movie: Off';
+      btn.classList.toggle('on', autoPlay);
+    }
+
+    function jumpScene(progress01) {
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: progress01 * maxScroll, behavior: 'smooth' });
+    }
+
+    function drawPalm(x, y, scale, sway) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.strokeStyle = '#6d4c37';
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(10 + sway * 10, -45, 18 + sway * 18, -90);
+      ctx.stroke();
+
+      const tipX = 18 + sway * 18;
+      const tipY = -90;
+      const angles = [-2.5, -1.9, -1.2, -0.5, 0.2, 0.8];
+      angles.forEach((a, i) => {
+        ctx.save();
+        ctx.translate(tipX, tipY);
+        ctx.rotate(a + sway * 0.14);
+        ctx.fillStyle = i % 2 === 0 ? '#1d6b47' : '#28875b';
+        ctx.beginPath();
+        ctx.ellipse(24, 0, 28, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    function drawAerialSanctuary(w, h, zoom, px, py, time) {
+      const z = 1 + zoom * 1.35;
+      ctx.save();
+      ctx.translate(w * 0.5 + px * 18, h * 0.5 + py * 14);
+      ctx.scale(z, z);
+      ctx.translate(-w * 0.5, -h * 0.5);
+
+      // Turquoise ocean gradient
+      const seaGrad = ctx.createLinearGradient(0, 0, w, h);
+      seaGrad.addColorStop(0, '#14c8c2');
+      seaGrad.addColorStop(0.55, '#1999a8');
+      seaGrad.addColorStop(1, '#0a4a5e');
+      ctx.fillStyle = seaGrad;
+      ctx.fillRect(-200, -200, w + 400, h + 400);
+
+      // Gentle water shimmer lines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 18; i++) {
+        const wy = ((i * 73 + time * 18) % (h + 200)) - 100;
+        ctx.beginPath();
+        ctx.moveTo(-100, wy);
+        ctx.bezierCurveTo(w * 0.3, wy - 14, w * 0.7, wy + 14, w + 100, wy);
+        ctx.stroke();
+      }
+
+      // White coral beach curve (inspired by 1796647592123.jpeg)
+      ctx.fillStyle = '#fbf6ec';
+      ctx.beginPath();
+      ctx.moveTo(-100, h * 0.58);
+      ctx.quadraticCurveTo(w * 0.45, h * 0.32, w + 120, h * 0.48);
+      ctx.lineTo(w + 120, -100);
+      ctx.lineTo(-100, -100);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lush tropical island foliage
+      ctx.fillStyle = '#1b5e3d';
+      ctx.beginPath();
+      ctx.moveTo(-100, h * 0.44);
+      ctx.quadraticCurveTo(w * 0.42, h * 0.22, w + 100, h * 0.34);
+      ctx.lineTo(w + 100, -100);
+      ctx.lineTo(-100, -100);
+      ctx.closePath();
+      ctx.fill();
+
+      // Guesthouse main building & pool deck
+      ctx.fillStyle = '#e8dfd1';
+      ctx.fillRect(w * 0.26, h * 0.27, w * 0.36, h * 0.13);
+
+      // Warm terracotta/thatch roofs
+      ctx.fillStyle = '#a85638';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.24, h * 0.28);
+      ctx.lineTo(w * 0.44, h * 0.20);
+      ctx.lineTo(w * 0.64, h * 0.28);
+      ctx.closePath();
+      ctx.fill();
+
+      // Turquoise pool right on the beach edge
+      ctx.fillStyle = '#0f8c99';
+      ctx.beginPath();
+      ctx.roundRect(w * 0.34, h * 0.41, w * 0.24, h * 0.11, 10);
+      ctx.fill();
+      ctx.strokeStyle = '#fffdf8';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Palms around sanctuary
+      const sway = Math.sin(time * 1.4) * 0.35;
+      drawPalm(w * 0.21, h * 0.39, 0.9, sway);
+      drawPalm(w * 0.65, h * 0.37, 0.95, -sway);
+      drawPalm(w * 0.52, h * 0.25, 0.78, sway);
+
+      ctx.restore();
+    }
+
+    function drawDoorwayToInterior(w, h, progress, px, py) {
+      // Sunlit villa lounge & pool beyond open doors (video_2.mp4 vibe)
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+      skyGrad.addColorStop(0, '#38bdf8');
+      skyGrad.addColorStop(0.55, '#bae6fd');
+      skyGrad.addColorStop(0.56, '#14b8a6');
+      skyGrad.addColorStop(1, '#d6c7b2');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Pool & palm horizon outside
+      ctx.fillStyle = '#0e9aa7';
+      ctx.fillRect(w * 0.22, h * 0.54, w * 0.56, h * 0.16);
+      drawPalm(w * 0.32, h * 0.54, 1.05, Math.sin(progress * 6) * 0.2);
+      drawPalm(w * 0.68, h * 0.54, 1.1, -Math.sin(progress * 6) * 0.2);
+
+      // Villa ceiling, pillars & warm timber floor zooming forward
+      const doorScale = 1 + progress * 2.2;
+      ctx.save();
+      ctx.translate(w * 0.5 + px * 22, h * 0.5 + py * 14);
+      ctx.scale(doorScale, doorScale);
+      ctx.translate(-w * 0.5, -h * 0.5);
+
+      // Warm wood ceiling
+      ctx.fillStyle = '#5c3d28';
+      ctx.fillRect(0, 0, w, h * 0.16);
+
+      // Left & right architectural walls / open doors
+      ctx.fillStyle = '#2a1d15';
+      ctx.fillRect(0, h * 0.16, w * 0.22, h * 0.84);
+      ctx.fillRect(w * 0.78, h * 0.16, w * 0.22, h * 0.84);
+
+      // Warm stone/wood floor
+      ctx.fillStyle = '#c8b8a2';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.22, h * 0.76);
+      ctx.lineTo(w * 0.78, h * 0.76);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawExperienceLayer(w, h, stageIdx, localT, px, py, time) {
+      // Rich vibrant backdrop per chapter (rooms / activities / food / services)
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      if (stageIdx === 3) {
+        g.addColorStop(0, '#2c1e16');
+        g.addColorStop(1, '#7c5335');
+      } else if (stageIdx === 4) {
+        g.addColorStop(0, '#075985');
+        g.addColorStop(1, '#14b8a6');
+      } else {
+        g.addColorStop(0, '#3b1d14');
+        g.addColorStop(1, '#b45309');
+      }
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // 3D depth rays / sunbeams (video_1.mp4 real-object lighting feel)
+      ctx.save();
+      ctx.translate(w * 0.5 + px * 24, h * 0.35 + py * 16);
+      for (let i = -3; i <= 3; i++) {
+        ctx.save();
+        ctx.rotate(i * 0.16 + Math.sin(time + i) * 0.03);
+        const rayGrad = ctx.createLinearGradient(0, -h * 0.4, 0, h * 0.65);
+        rayGrad.addColorStop(0, 'rgba(255, 236, 179, 0.22)');
+        rayGrad.addColorStop(1, 'rgba(255, 236, 179, 0)');
+        ctx.fillStyle = rayGrad;
+        ctx.fillRect(-45 - localT * 20, -h * 0.4, 90 + localT * 40, h);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function renderFrame(timeSec) {
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      if (autoPlay) {
+        targetY += 1.5;
+        if (targetY >= maxScroll) {
+          targetY = maxScroll;
+          autoPlay = false;
+          const btn = document.getElementById('autoMovieBtn');
+          btn.textContent = 'Auto Movie: Off';
+          btn.classList.remove('on');
+        }
+        window.scrollTo(0, targetY);
+      } else {
+        targetY = window.scrollY;
+      }
+
+      currentY += (targetY - currentY) * 0.12;
+      const p = Math.min(Math.max(currentY / maxScroll, 0), 0.9999);
+      const totalScenes = scenes.length;
+      const rawIdx = p * totalScenes;
+      const idx = Math.min(totalScenes - 1, Math.floor(rawIdx));
+      const localT = rawIdx - idx;
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      if (idx === 0) {
+        drawAerialSanctuary(w, h, localT, pointerX, pointerY, timeSec);
+      } else if (idx === 1 || idx === 2) {
+        const blendP = idx === 1 ? localT * 0.5 : 0.5 + localT * 0.5;
+        drawDoorwayToInterior(w, h, blendP, pointerX, pointerY);
+      } else {
+        drawExperienceLayer(w, h, idx, localT, pointerX, pointerY, timeSec);
+      }
+
+      // Soft vignette for crisp white serif readability
+      const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, h * 0.15, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+      vig.addColorStop(0, 'rgba(0, 0, 0, 0.12)');
+      vig.addColorStop(1, 'rgba(6, 12, 16, 0.62)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
+
+      const sc = scenes[idx];
+      pillEl.textContent = sc.pill;
+      italicEl.textContent = sc.title;
+      subEl.textContent = sc.sub;
+
+      requestAnimationFrame((ms) => renderFrame(ms * 0.001));
+    }
+
+    requestAnimationFrame((ms) => renderFrame(ms * 0.001));
+
+    // Interactive Rooms, Activities, Food & Services with WhatsApp booking bag
+    const catalog = {
+      rooms: [
+        { id: 'r1', name: 'Beachfront Pool Villa', info: 'Private deck & lagoon view', price: 185 },
+        { id: 'r2', name: 'Palm Garden Suite', info: 'King bed & rain shower', price: 145 },
+        { id: 'r3', name: 'Family Sanctuary Room', info: 'Up to 4 guests', price: 220 }
+      ],
+      activities: [
+        { id: 'a1', name: 'Sandbank & Snorkel Trip', info: 'Guided coral reef & white sand', price: 95 },
+        { id: 'a2', name: 'Sunset Dhoni Cruise', info: 'Calm lagoon at golden hour', price: 65 },
+        { id: 'a3', name: 'Night Reef & Stargaze', info: 'Torch snorkel & island night', price: 75 }
+      ],
+      food: [
+        { id: 'f1', name: 'Mas Huni Breakfast', info: 'Fresh tuna, coconut & roshi', price: 22 },
+        { id: 'f2', name: 'Lagoon Catch Dinner', info: 'Grilled reef fish & sides', price: 48 },
+        { id: 'f3', name: 'Private Beach Picnic', info: 'Curated island hamper', price: 60 }
+      ],
+      services: [
+        { id: 's1', name: 'Speedboat Return Transfer', info: 'Coordinated arrival & departure', price: 85 },
+        { id: 's2', name: 'Same-Day Laundry', info: 'Fresh island pressing & wash', price: 18 },
+        { id: 's3', name: 'Dive & Gear Rinse Care', info: 'Freshwater soak & storage', price: 15 }
+      ]
+    };
+
+    const bag = new Map();
+    const stripEl = document.getElementById('detailCardsStrip');
+    const bagCountEl = document.getElementById('bagCount');
+    const bagSumEl = document.getElementById('bagSum');
+    const waStayChip = document.getElementById('waStayChip');
+
+    function refreshWaLink() {
+      let sum = 0;
+      const lines = [];
+      bag.forEach((item) => {
+        sum += item.price;
+        lines.push(`- ${item.name} ($${item.price})`);
+      });
+      bagCountEl.textContent = String(bag.size);
+      bagSumEl.textContent = String(sum);
+      const text = bag.size
+        ? `Assalaamu Alaikum! I would like to book at VAARU SANCTUARY:\n${lines.join('\n')}\nTotal Estimate: $${sum}`
+        : 'Assalaamu Alaikum! I would like to book a stay at VAARU SANCTUARY.';
+      waStayChip.href = `https://wa.me/9607725955?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderTabCards(tabName) {
+      const items = catalog[tabName] || catalog.rooms;
+      stripEl.innerHTML = '';
+      items.forEach((item) => {
+        const isAdded = bag.has(item.id);
+        const box = document.createElement('div');
+        box.className = 'mini-offer';
+        box.innerHTML = `
+          <div>
+            <strong>${item.name} • $${item.price}</strong>
+            <small>${item.info}</small>
+          </div>
+          <button type="button" class="${isAdded ? 'added' : ''}">${isAdded ? 'Added ✓' : 'Add'}</button>
+        `;
+        const btn = box.querySelector('button');
+        btn.addEventListener('click', () => {
+          if (bag.has(item.id)) {
+            bag.delete(item.id);
+            btn.textContent = 'Add';
+            btn.classList.remove('added');
+          } else {
+            bag.set(item.id, item);
+            btn.textContent = 'Added ✓';
+            btn.classList.add('added');
+          }
+          refreshWaLink();
+        });
+        stripEl.appendChild(box);
       });
     }
 
-    function setTab(cat) {
-      const matching = document.querySelector(`.cat-tab[data-cat="${cat}"]`);
-      filterItems(cat, matching);
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll('.dtab').forEach((b) => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderTabCards(tabName);
     }
+
+    renderTabCards('rooms');
+    refreshWaLink();
   </script>
 </body>
 </html>
