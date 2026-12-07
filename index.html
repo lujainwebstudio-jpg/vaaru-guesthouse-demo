@@ -3,19 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VAARU SANCTUARY — Full-Screen Guesthouse Film</title>
+  <title>VAARU SANCTUARY — Architectural Guesthouse Tour | Maldives</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sand-bg: #f5efe3;
-      --ink: #1b1512;
-      --lagoon: #13b8b2;
-      --lagoon-deep: #085c66;
-      --gold: #e4b65c;
-      --terracotta: #b85d3b;
-      --palm: #1e593b;
+      --stone: #191512;
+      --cream: #f6f2ea;
+      --gold: #e7c482;
+      --muted: #dfd7c8;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -23,8 +20,8 @@
     html { scroll-behavior: auto; }
 
     body {
-      background: #0c171a;
-      color: #fffdf8;
+      background: var(--stone);
+      color: var(--cream);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -32,280 +29,314 @@
 
     .serif { font-family: 'Cormorant Garamond', serif; }
 
-    /* Top Bar matching video_2.mp4 */
+    /* Minimal Top Bar */
     header {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 100;
-      height: 64px;
-      padding: 0 4vw;
+      z-index: 120;
+      height: 62px;
+      padding: 0 4.5vw;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      background: rgba(10, 20, 24, 0.52);
+      background: rgba(20, 16, 13, 0.56);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .nav-links {
       display: flex;
       gap: 20px;
-      font-size: 10px;
-      font-weight: 600;
+      font-size: 9.5px;
+      font-weight: 500;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: #fffdf8;
+      color: var(--cream);
     }
-    .nav-links a { color: inherit; text-decoration: none; opacity: 0.9; }
-    .nav-links a:hover { color: var(--gold); }
+    .nav-links a { color: inherit; text-decoration: none; opacity: 0.88; }
+    .nav-links a:hover { color: var(--gold); opacity: 1; }
 
     .brand-center {
       text-align: center;
       text-decoration: none;
-      color: #fffdf8;
+      color: var(--cream);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 21px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
     }
 
-    .header-right {
+    .header-actions {
       display: flex;
       justify-content: flex-end;
       align-items: center;
       gap: 10px;
     }
-    .auto-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fffdf8;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      font-size: 9.5px;
+    .auto-movie-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 9px;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       padding: 7px 12px;
-      border-radius: 3px;
+      border-radius: 2px;
       cursor: pointer;
     }
-    .auto-btn.on {
+    .auto-movie-btn.playing {
       background: var(--gold);
-      color: var(--ink);
+      color: var(--stone);
       border-color: var(--gold);
     }
-    .book-btn {
-      background: #fffdf8;
-      color: var(--ink);
+    .book-top-btn {
+      background: var(--cream);
+      color: var(--stone);
       font-size: 9.5px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       padding: 8px 15px;
-      border-radius: 3px;
       text-decoration: none;
+      border-radius: 2px;
     }
 
-    /* FULL-SCREEN MOVIE TIMELINE */
-    .full-movie-track {
+    /* FULL-VIEWPORT ARCHITECTURAL TOUR MOVIE */
+    .tour-movie-track {
       position: relative;
-      height: 620vh;
-      width: 100%;
+      height: 560vh;
+      width: 100vw;
+      background: #120f0d;
     }
-    .full-movie-screen {
+    .tour-sticky-screen {
       position: sticky;
       top: 0;
       width: 100vw;
       height: 100vh;
       overflow: hidden;
-      perspective: 1200px;
-    }
-    #movieStageCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
     }
 
-    /* Full-screen Typography & Interactive Chapter HUD */
-    .cinema-hud {
+    .tour-scene {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .tour-scene.active { opacity: 1; }
+
+    .tour-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: radial-gradient(circle at 50% 48%, rgba(15, 12, 10, 0.14) 0%, rgba(15, 12, 10, 0.62) 100%);
+      pointer-events: none;
+    }
+
+    /* Full-Screen Overlay HUD */
+    .tour-hud {
       position: relative;
       z-index: 10;
       width: 100%;
       height: 100%;
-      padding: 86px 5vw 46px;
+      padding: 82px 5vw 34px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       pointer-events: none;
     }
-    .chapter-pill {
-      align-self: flex-start;
-      background: rgba(10, 20, 24, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+
+    .tour-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .tour-stop-pill {
+      background: rgba(20, 16, 13, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       backdrop-filter: blur(8px);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 10px;
+      padding: 6px 14px;
+      border-radius: 2px;
+      font-size: 9.5px;
       font-weight: 600;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold);
     }
-    .center-cinema-title {
+
+    .tour-center-copy {
       text-align: center;
-      max-width: 920px;
+      max-width: 860px;
       margin: 0 auto;
     }
-    .cinema-italic {
-      font-size: clamp(3.2rem, 8vw, 6.4rem);
+    .tour-italic-title {
+      font-size: clamp(3rem, 7.6vw, 6rem);
       font-style: italic;
       font-weight: 400;
       line-height: 1.02;
       color: #ffffff;
-      text-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      margin-bottom: 12px;
+      text-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      margin-bottom: 10px;
     }
-    .cinema-sub {
-      font-size: clamp(0.95rem, 1.5vw, 1.18rem);
-      color: #fffdf8;
+    .tour-desc {
+      font-size: clamp(0.95rem, 1.45vw, 1.12rem);
       font-weight: 300;
-      max-width: 620px;
-      margin: 0 auto 20px;
-      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      color: #ffffff;
+      max-width: 580px;
+      margin: 0 auto;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
     }
 
-    /* Full-screen Interactive Drawer for Rooms / Activities / Food / Services */
-    .fullscreen-details-bar {
+    /* Full-width Interactive Bar for Rooms, Activities, Food & Services */
+    .tour-drawer {
       pointer-events: auto;
-      background: rgba(14, 24, 28, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 16, 13, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       backdrop-filter: blur(14px);
-      border-radius: 14px;
-      padding: 16px 20px;
+      border-radius: 6px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
-    .detail-tabs {
+    .cat-pills {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .dtab {
+    .cpill {
       background: rgba(255, 255, 255, 0.08);
-      color: #fffdf8;
+      color: var(--cream);
       border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 10px;
+      border-radius: 2px;
+      font-size: 9.5px;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
     }
-    .dtab.active {
+    .cpill.active {
       background: var(--gold);
-      color: var(--ink);
+      color: var(--stone);
       border-color: var(--gold);
     }
-    .detail-cards-strip {
+
+    .items-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(180px, 1fr));
-      gap: 12px;
-      flex: 1 1 520px;
+      gap: 10px;
+      flex: 1 1 540px;
     }
-    .mini-offer {
+    .tour-item-card {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 4px;
+      padding: 9px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    .mini-offer strong { display: block; font-size: 12.5px; color: #fffdf8; }
-    .mini-offer small { display: block; font-size: 10.5px; color: #d5e2e6; }
-    .mini-offer button {
-      background: #fffdf8;
-      color: var(--ink);
+    .tour-item-card strong { display: block; font-size: 12px; color: #fff; }
+    .tour-item-card small { display: block; font-size: 10.5px; color: var(--muted); }
+    .tour-item-card button {
+      background: var(--cream);
+      color: var(--stone);
       border: none;
-      border-radius: 999px;
+      border-radius: 2px;
       padding: 6px 10px;
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
       white-space: nowrap;
     }
-    .mini-offer button.added {
-      background: var(--lagoon);
-      color: #fff;
-    }
-    .wa-order-chip {
+    .tour-item-card button.picked {
       background: var(--gold);
-      color: var(--ink);
+      color: var(--stone);
+    }
+
+    .wa-reserve-link {
+      background: var(--cream);
+      color: var(--stone);
       text-decoration: none;
-      padding: 11px 16px;
-      border-radius: 999px;
-      font-size: 10px;
+      padding: 10px 16px;
+      border-radius: 2px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       white-space: nowrap;
     }
+    .wa-reserve-link:hover { background: var(--gold); }
 
     @media (max-width: 900px) {
       .nav-links { display: none; }
-      .detail-cards-strip { grid-template-columns: 1fr; }
-      .fullscreen-details-bar { padding: 12px; }
+      .items-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header>
     <nav class="nav-links">
-      <a href="#movieTrack" onclick="jumpScene(0.05)">Entrance</a>
-      <a href="#movieTrack" onclick="jumpScene(0.28)">Pool &amp; Villa</a>
-      <a href="#movieTrack" onclick="jumpScene(0.52)">Rooms</a>
-      <a href="#movieTrack" onclick="jumpScene(0.76)">Activities</a>
+      <a href="#tourTrack" onclick="goToStop(0.05)">Entrance</a>
+      <a href="#tourTrack" onclick="goToStop(0.32)">Lounge &amp; Pool</a>
+      <a href="#tourTrack" onclick="goToStop(0.58)">Rooms</a>
+      <a href="#tourTrack" onclick="goToStop(0.84)">Activities &amp; Dining</a>
     </nav>
 
-    <a class="brand-center" href="#movieTrack" onclick="jumpScene(0)">VAARU SANCTUARY</a>
+    <a class="brand-center" href="#tourTrack" onclick="goToStop(0)">VAARU SANCTUARY</a>
 
-    <div class="header-right">
-      <button id="autoMovieBtn" class="auto-btn" type="button" onclick="toggleAuto()">Auto Movie: Off</button>
-      <a class="book-btn" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20stay%20at%20VAARU%20SANCTUARY." target="_blank">Book Stay</a>
+    <div class="header-actions">
+      <button id="autoMovieBtn" class="auto-movie-btn" type="button" onclick="toggleMovie()">Auto Movie: Off</button>
+      <a class="book-top-btn" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20stay%20at%20VAARU%20SANCTUARY." target="_blank">Book Stay</a>
     </div>
   </header>
 
-  <main id="movieTrack" class="full-movie-track">
-    <div class="full-movie-screen">
-      <canvas id="movieStageCanvas"></canvas>
+  <main id="tourTrack" class="tour-movie-track">
+    <div class="tour-sticky-screen">
+      <!-- Stop 0: Aerial Guesthouse & Lagoon Arrival -->
+      <div class="tour-scene active" data-stop="0" style="background-image:url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1900&q=88')"></div>
+      <!-- Stop 1: Open Architectural Lounge & Doorway View -->
+      <div class="tour-scene" data-stop="1" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1900&q=88')"></div>
+      <!-- Stop 2: Pool Deck, Loungers & Palm Shore -->
+      <div class="tour-scene" data-stop="2" style="background-image:url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1900&q=88')"></div>
+      <!-- Stop 3: Guest Rooms & Suites -->
+      <div class="tour-scene" data-stop="3" style="background-image:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1900&q=88')"></div>
+      <!-- Stop 4: Island Activities, Food & Services -->
+      <div class="tour-scene" data-stop="4" style="background-image:url('https://images.unsplash.com/photo-1573843981883-06b0d12ffa22?auto=format&fit=crop&w=1900&q=88')"></div>
 
-      <div class="cinema-hud">
-        <div id="chapterPill" class="chapter-pill">01 / 06 • Aerial Atoll &amp; Lagoon</div>
+      <div class="tour-vignette"></div>
 
-        <div class="center-cinema-title">
-          <h1 id="cinemaItalic" class="cinema-italic serif">Welcome.</h1>
-          <p id="cinemaSub" class="cinema-sub">Scroll to glide from the turquoise lagoon and thatched sanctuary straight through the villa, pool, rooms, and reef.</p>
+      <div class="tour-hud">
+        <div class="tour-top-meta">
+          <span id="stopPill" class="tour-stop-pill">Stop 01 / 05 • Island Arrival</span>
+          <span class="tour-stop-pill" style="color: var(--cream);">Scroll or Play Tour</span>
         </div>
 
-        <div class="fullscreen-details-bar">
-          <div class="detail-tabs">
-            <button class="dtab active" data-tab="rooms" type="button" onclick="switchTab('rooms', this)">Rooms</button>
-            <button class="dtab" data-tab="activities" type="button" onclick="switchTab('activities', this)">Activities</button>
-            <button class="dtab" data-tab="food" type="button" onclick="switchTab('food', this)">Food</button>
-            <button class="dtab" data-tab="services" type="button" onclick="switchTab('services', this)">Services</button>
+        <div class="tour-center-copy">
+          <h1 id="stopTitle" class="tour-italic-title serif">Welcome.</h1>
+          <p id="stopDesc" class="tour-desc">Glide from the turquoise atoll arrival straight through the open villa doors, pool deck, guest rooms, activities, and dining.</p>
+        </div>
+
+        <div class="tour-drawer">
+          <div class="cat-pills">
+            <button class="cpill active" data-cat="rooms" type="button" onclick="pickCat('rooms', this)">Rooms</button>
+            <button class="cpill" data-cat="activities" type="button" onclick="pickCat('activities', this)">Activities</button>
+            <button class="cpill" data-cat="food" type="button" onclick="pickCat('food', this)">Food</button>
+            <button class="cpill" data-cat="services" type="button" onclick="pickCat('services', this)">Services</button>
           </div>
 
-          <div id="detailCardsStrip" class="detail-cards-strip"></div>
+          <div id="itemsStrip" class="items-strip"></div>
 
-          <a id="waStayChip" class="wa-order-chip" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20at%20VAARU%20SANCTUARY." target="_blank">
-            WhatsApp (<span id="bagCount">0</span> • $<span id="bagSum">0</span>)
+          <a id="waStayBtn" class="wa-reserve-link" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20at%20VAARU%20SANCTUARY." target="_blank">
+            WhatsApp (<span id="stayQty">0</span> • $<span id="stayTotal">0</span>)
           </a>
         </div>
       </div>
@@ -313,373 +344,162 @@
   </main>
 
   <script>
-    const canvas = document.getElementById('movieStageCanvas');
-    const ctx = canvas.getContext('2d');
-    const track = document.getElementById('movieTrack');
+    const trackEl = document.getElementById('tourTrack');
+    const scenes = document.querySelectorAll('.tour-scene');
+    const stopPill = document.getElementById('stopPill');
+    const stopTitle = document.getElementById('stopTitle');
+    const stopDesc = document.getElementById('stopDesc');
 
-    const pillEl = document.getElementById('chapterPill');
-    const italicEl = document.getElementById('cinemaItalic');
-    const subEl = document.getElementById('cinemaSub');
-
-    const scenes = [
-      { pill: '01 / 06 • Aerial Sanctuary & Lagoon', title: 'Welcome.', sub: 'Crystal-clear turquoise water, white coral sand, palms, and thatched sanctuary roofs.' },
-      { pill: '02 / 06 • Grand Entrance Zoom', title: 'Step Inside.', sub: 'Zooming through the open architectural doorway into sunlit island living.' },
-      { pill: '03 / 06 • Pool & Palm Courtyard', title: "Here you won't count the days.", sub: 'A calm turquoise pool framed by swaying palms, loungers, and open ocean air.' },
-      { pill: '04 / 06 • Coastal Suites & Rooms', title: 'Rest by the Tide.', sub: 'Airy timber-and-stone rooms with warm evening lighting and lagoon views.' },
-      { pill: '05 / 06 • Reef & Lagoon Activities', title: 'Out on the Water.', sub: 'Sandbank picnics, guided snorkeling, manta trips, and sunset boat rides.' },
-      { pill: '06 / 06 • Island Food & Services', title: 'Taste & Unwind.', sub: 'Fresh catch dinners, island breakfast, speedboat transfers, and laundry care.' }
+    const tourStops = [
+      { pill: 'Stop 01 / 05 • Island Arrival', title: 'Welcome.', desc: 'Approaching the guesthouse shoreline over clear turquoise lagoon water.' },
+      { pill: 'Stop 02 / 05 • Villa Lounge & Doors', title: 'Step Inside.', desc: 'Walking through sunlit open doors into warm timber and island breeze.' },
+      { pill: 'Stop 03 / 05 • Pool & Palm Deck', title: "Here you won't count the days.", desc: 'Sun loungers, calm pool water, and palm shade steps from the sand.' },
+      { pill: 'Stop 04 / 05 • Rooms & Suites', title: 'Rest by the Tide.', desc: 'Airy beachfront and garden suites designed for unhurried island nights.' },
+      { pill: 'Stop 05 / 05 • Activities, Food & Services', title: 'Live the Island.', desc: 'Snorkeling & sandbank trips, local food, speedboat transfers & guest care.' }
     ];
 
-    let targetY = window.scrollY;
-    let currentY = window.scrollY;
-    let autoPlay = false;
-    let pointerX = 0;
-    let pointerY = 0;
+    let targetScroll = window.scrollY;
+    let smoothScroll = window.scrollY;
+    let autoPlaying = false;
 
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    window.addEventListener('pointermove', (e) => {
-      pointerX = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
-      pointerY = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
-    });
-
-    function toggleAuto() {
-      autoPlay = !autoPlay;
+    function toggleMovie() {
+      autoPlaying = !autoPlaying;
       const btn = document.getElementById('autoMovieBtn');
-      btn.textContent = autoPlay ? 'Auto Movie: On' : 'Auto Movie: Off';
-      btn.classList.toggle('on', autoPlay);
+      btn.textContent = autoPlaying ? 'Auto Movie: On' : 'Auto Movie: Off';
+      btn.classList.toggle('playing', autoPlaying);
     }
 
-    function jumpScene(progress01) {
-      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      window.scrollTo({ top: progress01 * maxScroll, behavior: 'smooth' });
+    function goToStop(frac) {
+      const maxY = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: frac * maxY, behavior: 'smooth' });
     }
 
-    function drawPalm(x, y, scale, sway) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
-      ctx.strokeStyle = '#6d4c37';
-      ctx.lineWidth = 7;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(10 + sway * 10, -45, 18 + sway * 18, -90);
-      ctx.stroke();
-
-      const tipX = 18 + sway * 18;
-      const tipY = -90;
-      const angles = [-2.5, -1.9, -1.2, -0.5, 0.2, 0.8];
-      angles.forEach((a, i) => {
-        ctx.save();
-        ctx.translate(tipX, tipY);
-        ctx.rotate(a + sway * 0.14);
-        ctx.fillStyle = i % 2 === 0 ? '#1d6b47' : '#28875b';
-        ctx.beginPath();
-        ctx.ellipse(24, 0, 28, 7, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-      ctx.restore();
-    }
-
-    function drawAerialSanctuary(w, h, zoom, px, py, time) {
-      const z = 1 + zoom * 1.35;
-      ctx.save();
-      ctx.translate(w * 0.5 + px * 18, h * 0.5 + py * 14);
-      ctx.scale(z, z);
-      ctx.translate(-w * 0.5, -h * 0.5);
-
-      // Turquoise ocean gradient
-      const seaGrad = ctx.createLinearGradient(0, 0, w, h);
-      seaGrad.addColorStop(0, '#14c8c2');
-      seaGrad.addColorStop(0.55, '#1999a8');
-      seaGrad.addColorStop(1, '#0a4a5e');
-      ctx.fillStyle = seaGrad;
-      ctx.fillRect(-200, -200, w + 400, h + 400);
-
-      // Gentle water shimmer lines
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-      ctx.lineWidth = 1.5;
-      for (let i = 0; i < 18; i++) {
-        const wy = ((i * 73 + time * 18) % (h + 200)) - 100;
-        ctx.beginPath();
-        ctx.moveTo(-100, wy);
-        ctx.bezierCurveTo(w * 0.3, wy - 14, w * 0.7, wy + 14, w + 100, wy);
-        ctx.stroke();
-      }
-
-      // White coral beach curve (inspired by 1796647592123.jpeg)
-      ctx.fillStyle = '#fbf6ec';
-      ctx.beginPath();
-      ctx.moveTo(-100, h * 0.58);
-      ctx.quadraticCurveTo(w * 0.45, h * 0.32, w + 120, h * 0.48);
-      ctx.lineTo(w + 120, -100);
-      ctx.lineTo(-100, -100);
-      ctx.closePath();
-      ctx.fill();
-
-      // Lush tropical island foliage
-      ctx.fillStyle = '#1b5e3d';
-      ctx.beginPath();
-      ctx.moveTo(-100, h * 0.44);
-      ctx.quadraticCurveTo(w * 0.42, h * 0.22, w + 100, h * 0.34);
-      ctx.lineTo(w + 100, -100);
-      ctx.lineTo(-100, -100);
-      ctx.closePath();
-      ctx.fill();
-
-      // Guesthouse main building & pool deck
-      ctx.fillStyle = '#e8dfd1';
-      ctx.fillRect(w * 0.26, h * 0.27, w * 0.36, h * 0.13);
-
-      // Warm terracotta/thatch roofs
-      ctx.fillStyle = '#a85638';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.24, h * 0.28);
-      ctx.lineTo(w * 0.44, h * 0.20);
-      ctx.lineTo(w * 0.64, h * 0.28);
-      ctx.closePath();
-      ctx.fill();
-
-      // Turquoise pool right on the beach edge
-      ctx.fillStyle = '#0f8c99';
-      ctx.beginPath();
-      ctx.roundRect(w * 0.34, h * 0.41, w * 0.24, h * 0.11, 10);
-      ctx.fill();
-      ctx.strokeStyle = '#fffdf8';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      // Palms around sanctuary
-      const sway = Math.sin(time * 1.4) * 0.35;
-      drawPalm(w * 0.21, h * 0.39, 0.9, sway);
-      drawPalm(w * 0.65, h * 0.37, 0.95, -sway);
-      drawPalm(w * 0.52, h * 0.25, 0.78, sway);
-
-      ctx.restore();
-    }
-
-    function drawDoorwayToInterior(w, h, progress, px, py) {
-      // Sunlit villa lounge & pool beyond open doors (video_2.mp4 vibe)
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-      skyGrad.addColorStop(0, '#38bdf8');
-      skyGrad.addColorStop(0.55, '#bae6fd');
-      skyGrad.addColorStop(0.56, '#14b8a6');
-      skyGrad.addColorStop(1, '#d6c7b2');
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Pool & palm horizon outside
-      ctx.fillStyle = '#0e9aa7';
-      ctx.fillRect(w * 0.22, h * 0.54, w * 0.56, h * 0.16);
-      drawPalm(w * 0.32, h * 0.54, 1.05, Math.sin(progress * 6) * 0.2);
-      drawPalm(w * 0.68, h * 0.54, 1.1, -Math.sin(progress * 6) * 0.2);
-
-      // Villa ceiling, pillars & warm timber floor zooming forward
-      const doorScale = 1 + progress * 2.2;
-      ctx.save();
-      ctx.translate(w * 0.5 + px * 22, h * 0.5 + py * 14);
-      ctx.scale(doorScale, doorScale);
-      ctx.translate(-w * 0.5, -h * 0.5);
-
-      // Warm wood ceiling
-      ctx.fillStyle = '#5c3d28';
-      ctx.fillRect(0, 0, w, h * 0.16);
-
-      // Left & right architectural walls / open doors
-      ctx.fillStyle = '#2a1d15';
-      ctx.fillRect(0, h * 0.16, w * 0.22, h * 0.84);
-      ctx.fillRect(w * 0.78, h * 0.16, w * 0.22, h * 0.84);
-
-      // Warm stone/wood floor
-      ctx.fillStyle = '#c8b8a2';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.22, h * 0.76);
-      ctx.lineTo(w * 0.78, h * 0.76);
-      ctx.lineTo(w, h);
-      ctx.lineTo(0, h);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    function drawExperienceLayer(w, h, stageIdx, localT, px, py, time) {
-      // Rich vibrant backdrop per chapter (rooms / activities / food / services)
-      const g = ctx.createLinearGradient(0, 0, w, h);
-      if (stageIdx === 3) {
-        g.addColorStop(0, '#2c1e16');
-        g.addColorStop(1, '#7c5335');
-      } else if (stageIdx === 4) {
-        g.addColorStop(0, '#075985');
-        g.addColorStop(1, '#14b8a6');
-      } else {
-        g.addColorStop(0, '#3b1d14');
-        g.addColorStop(1, '#b45309');
-      }
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-
-      // 3D depth rays / sunbeams (video_1.mp4 real-object lighting feel)
-      ctx.save();
-      ctx.translate(w * 0.5 + px * 24, h * 0.35 + py * 16);
-      for (let i = -3; i <= 3; i++) {
-        ctx.save();
-        ctx.rotate(i * 0.16 + Math.sin(time + i) * 0.03);
-        const rayGrad = ctx.createLinearGradient(0, -h * 0.4, 0, h * 0.65);
-        rayGrad.addColorStop(0, 'rgba(255, 236, 179, 0.22)');
-        rayGrad.addColorStop(1, 'rgba(255, 236, 179, 0)');
-        ctx.fillStyle = rayGrad;
-        ctx.fillRect(-45 - localT * 20, -h * 0.4, 90 + localT * 40, h);
-        ctx.restore();
-      }
-      ctx.restore();
-    }
-
-    function renderFrame(timeSec) {
-      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      if (autoPlay) {
-        targetY += 1.5;
-        if (targetY >= maxScroll) {
-          targetY = maxScroll;
-          autoPlay = false;
+    function updateTour() {
+      const maxY = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+      if (autoPlaying) {
+        targetScroll += 1.45;
+        if (targetScroll >= maxY) {
+          targetScroll = maxY;
+          autoPlaying = false;
           const btn = document.getElementById('autoMovieBtn');
           btn.textContent = 'Auto Movie: Off';
-          btn.classList.remove('on');
+          btn.classList.remove('playing');
         }
-        window.scrollTo(0, targetY);
+        window.scrollTo(0, targetScroll);
       } else {
-        targetY = window.scrollY;
+        targetScroll = window.scrollY;
       }
 
-      currentY += (targetY - currentY) * 0.12;
-      const p = Math.min(Math.max(currentY / maxScroll, 0), 0.9999);
-      const totalScenes = scenes.length;
-      const rawIdx = p * totalScenes;
-      const idx = Math.min(totalScenes - 1, Math.floor(rawIdx));
-      const localT = rawIdx - idx;
+      smoothScroll += (targetScroll - smoothScroll) * 0.12;
+      const p = Math.min(Math.max(smoothScroll / maxY, 0), 0.9999);
+      const total = tourStops.length;
+      const exact = p * total;
+      const idx = Math.min(total - 1, Math.floor(exact));
+      const localProgress = exact - idx;
 
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      ctx.clearRect(0, 0, w, h);
+      scenes.forEach((sc, i) => {
+        const isCur = i === idx;
+        sc.classList.toggle('active', isCur);
+        if (isCur) {
+          // Smooth architectural dolly zoom into each tour stop
+          const scale = 1.02 + localProgress * 0.16;
+          sc.style.transform = `scale(${scale.toFixed(4)})`;
+        }
+      });
 
-      if (idx === 0) {
-        drawAerialSanctuary(w, h, localT, pointerX, pointerY, timeSec);
-      } else if (idx === 1 || idx === 2) {
-        const blendP = idx === 1 ? localT * 0.5 : 0.5 + localT * 0.5;
-        drawDoorwayToInterior(w, h, blendP, pointerX, pointerY);
-      } else {
-        drawExperienceLayer(w, h, idx, localT, pointerX, pointerY, timeSec);
-      }
+      const curStop = tourStops[idx];
+      stopPill.textContent = curStop.pill;
+      stopTitle.textContent = curStop.title;
+      stopDesc.textContent = curStop.desc;
 
-      // Soft vignette for crisp white serif readability
-      const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, h * 0.15, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
-      vig.addColorStop(0, 'rgba(0, 0, 0, 0.12)');
-      vig.addColorStop(1, 'rgba(6, 12, 16, 0.62)');
-      ctx.fillStyle = vig;
-      ctx.fillRect(0, 0, w, h);
-
-      const sc = scenes[idx];
-      pillEl.textContent = sc.pill;
-      italicEl.textContent = sc.title;
-      subEl.textContent = sc.sub;
-
-      requestAnimationFrame((ms) => renderFrame(ms * 0.001));
+      requestAnimationFrame(updateTour);
     }
 
-    requestAnimationFrame((ms) => renderFrame(ms * 0.001));
+    requestAnimationFrame(updateTour);
 
-    // Interactive Rooms, Activities, Food & Services with WhatsApp booking bag
-    const catalog = {
+    const guesthouseData = {
       rooms: [
-        { id: 'r1', name: 'Beachfront Pool Villa', info: 'Private deck & lagoon view', price: 185 },
-        { id: 'r2', name: 'Palm Garden Suite', info: 'King bed & rain shower', price: 145 },
-        { id: 'r3', name: 'Family Sanctuary Room', info: 'Up to 4 guests', price: 220 }
+        { id: 'r1', title: 'Beachfront Pool Suite', sub: 'Pool & lagoon view', price: 185 },
+        { id: 'r2', title: 'Palm Courtyard Room', sub: 'King bed & patio', price: 145 },
+        { id: 'r3', title: 'Family Island Villa', sub: 'Up to 4 guests', price: 220 }
       ],
       activities: [
-        { id: 'a1', name: 'Sandbank & Snorkel Trip', info: 'Guided coral reef & white sand', price: 95 },
-        { id: 'a2', name: 'Sunset Dhoni Cruise', info: 'Calm lagoon at golden hour', price: 65 },
-        { id: 'a3', name: 'Night Reef & Stargaze', info: 'Torch snorkel & island night', price: 75 }
+        { id: 'a1', title: 'Sandbank & Snorkel', sub: 'Guided reef & sandbar', price: 95 },
+        { id: 'a2', title: 'Sunset Boat Cruise', sub: 'Evening lagoon ride', price: 65 },
+        { id: 'a3', title: 'Night Reef Torch Trip', sub: 'Marine life after dark', price: 75 }
       ],
       food: [
-        { id: 'f1', name: 'Mas Huni Breakfast', info: 'Fresh tuna, coconut & roshi', price: 22 },
-        { id: 'f2', name: 'Lagoon Catch Dinner', info: 'Grilled reef fish & sides', price: 48 },
-        { id: 'f3', name: 'Private Beach Picnic', info: 'Curated island hamper', price: 60 }
+        { id: 'f1', title: 'Mas Huni Breakfast', sub: 'Tuna, coconut & roshi', price: 22 },
+        { id: 'f2', title: 'Reef Catch Dinner', sub: 'Fresh grill & sides', price: 48 },
+        { id: 'f3', title: 'Beach Picnic Hamper', sub: 'Curated island lunch', price: 60 }
       ],
       services: [
-        { id: 's1', name: 'Speedboat Return Transfer', info: 'Coordinated arrival & departure', price: 85 },
-        { id: 's2', name: 'Same-Day Laundry', info: 'Fresh island pressing & wash', price: 18 },
-        { id: 's3', name: 'Dive & Gear Rinse Care', info: 'Freshwater soak & storage', price: 15 }
+        { id: 's1', title: 'Speedboat Transfer', sub: 'Arrival & return boat', price: 85 },
+        { id: 's2', title: 'Same-Day Laundry', sub: 'Wash & crisp press', price: 18 },
+        { id: 's3', title: 'Dive & Gear Rinse', sub: 'Freshwater care & rack', price: 15 }
       ]
     };
 
-    const bag = new Map();
-    const stripEl = document.getElementById('detailCardsStrip');
-    const bagCountEl = document.getElementById('bagCount');
-    const bagSumEl = document.getElementById('bagSum');
-    const waStayChip = document.getElementById('waStayChip');
+    const pickedStay = new Map();
+    const itemsStrip = document.getElementById('itemsStrip');
+    const stayQtyEl = document.getElementById('stayQty');
+    const stayTotalEl = document.getElementById('stayTotal');
+    const waStayBtn = document.getElementById('waStayBtn');
 
-    function refreshWaLink() {
+    function refreshStayBag() {
       let sum = 0;
       const lines = [];
-      bag.forEach((item) => {
-        sum += item.price;
-        lines.push(`- ${item.name} ($${item.price})`);
+      pickedStay.forEach((it) => {
+        sum += it.price;
+        lines.push(`- ${it.title} ($${it.price})`);
       });
-      bagCountEl.textContent = String(bag.size);
-      bagSumEl.textContent = String(sum);
-      const text = bag.size
+      stayQtyEl.textContent = String(pickedStay.size);
+      stayTotalEl.textContent = String(sum);
+      const msg = pickedStay.size
         ? `Assalaamu Alaikum! I would like to book at VAARU SANCTUARY:\n${lines.join('\n')}\nTotal Estimate: $${sum}`
         : 'Assalaamu Alaikum! I would like to book a stay at VAARU SANCTUARY.';
-      waStayChip.href = `https://wa.me/9607725955?text=${encodeURIComponent(text)}`;
+      waStayBtn.href = `https://wa.me/9607725955?text=${encodeURIComponent(msg)}`;
     }
 
-    function renderTabCards(tabName) {
-      const items = catalog[tabName] || catalog.rooms;
-      stripEl.innerHTML = '';
-      items.forEach((item) => {
-        const isAdded = bag.has(item.id);
-        const box = document.createElement('div');
-        box.className = 'mini-offer';
-        box.innerHTML = `
+    function drawCatCards(cat) {
+      const list = guesthouseData[cat] || guesthouseData.rooms;
+      itemsStrip.innerHTML = '';
+      list.forEach((it) => {
+        const active = pickedStay.has(it.id);
+        const card = document.createElement('div');
+        card.className = 'tour-item-card';
+        card.innerHTML = `
           <div>
-            <strong>${item.name} • $${item.price}</strong>
-            <small>${item.info}</small>
+            <strong>${it.title} • $${it.price}</strong>
+            <small>${it.sub}</small>
           </div>
-          <button type="button" class="${isAdded ? 'added' : ''}">${isAdded ? 'Added ✓' : 'Add'}</button>
+          <button type="button" class="${active ? 'picked' : ''}">${active ? 'Added ✓' : 'Add'}</button>
         `;
-        const btn = box.querySelector('button');
-        btn.addEventListener('click', () => {
-          if (bag.has(item.id)) {
-            bag.delete(item.id);
-            btn.textContent = 'Add';
-            btn.classList.remove('added');
+        const b = card.querySelector('button');
+        b.addEventListener('click', () => {
+          if (pickedStay.has(it.id)) {
+            pickedStay.delete(it.id);
+            b.textContent = 'Add';
+            b.classList.remove('picked');
           } else {
-            bag.set(item.id, item);
-            btn.textContent = 'Added ✓';
-            btn.classList.add('added');
+            pickedStay.set(it.id, it);
+            b.textContent = 'Added ✓';
+            b.classList.add('picked');
           }
-          refreshWaLink();
+          refreshStayBag();
         });
-        stripEl.appendChild(box);
+        itemsStrip.appendChild(card);
       });
     }
 
-    function switchTab(tabName, btnEl) {
-      document.querySelectorAll('.dtab').forEach((b) => b.classList.remove('active'));
+    function pickCat(cat, btnEl) {
+      document.querySelectorAll('.cpill').forEach((p) => p.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
-      renderTabCards(tabName);
+      drawCatCards(cat);
     }
 
-    renderTabCards('rooms');
-    refreshWaLink();
+    drawCatCards('rooms');
+    refreshStayBag();
   </script>
 </body>
 </html>
