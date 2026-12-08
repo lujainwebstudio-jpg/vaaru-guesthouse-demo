@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VAARU SANCTUARY — Architectural Guesthouse Tour | Maldives</title>
+  <title>VAARU SANCTUARY — Immersive Architectural Film Tour</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --stone: #191512;
-      --cream: #f6f2ea;
-      --gold: #e7c482;
+      --stone: #0a0806;
+      --cream: #fbf9f4;
+      --gold: #e4be78;
       --muted: #dfd7c8;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,38 +29,37 @@
 
     .serif { font-family: 'Cormorant Garamond', serif; }
 
-    /* Minimal Top Bar */
+    /* Cinema Header */
     header {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 120;
-      height: 62px;
+      z-index: 100;
+      height: 64px;
       padding: 0 4.5vw;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      background: rgba(20, 16, 13, 0.56);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(to bottom, rgba(10, 8, 6, 0.75) 0%, rgba(10, 8, 6, 0) 100%);
+      backdrop-filter: blur(8px);
     }
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 22px;
       font-size: 9.5px;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--cream);
     }
-    .nav-links a { color: inherit; text-decoration: none; opacity: 0.88; }
-    .nav-links a:hover { color: var(--gold); opacity: 1; }
+    .nav-links a { color: inherit; text-decoration: none; opacity: 0.85; transition: color 0.25s, opacity 0.25s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); opacity: 1; }
 
     .brand-center {
       text-align: center;
       text-decoration: none;
       color: var(--cream);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 500;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -70,9 +69,9 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .auto-movie-btn {
+    .movie-play-btn {
       background: rgba(255, 255, 255, 0.12);
       color: var(--cream);
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -80,35 +79,36 @@
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      padding: 7px 12px;
+      padding: 7px 14px;
       border-radius: 2px;
       cursor: pointer;
+      transition: all 0.25s;
     }
-    .auto-movie-btn.playing {
+    .movie-play-btn.playing {
       background: var(--gold);
       color: var(--stone);
       border-color: var(--gold);
     }
-    .book-top-btn {
+    .book-btn {
       background: var(--cream);
       color: var(--stone);
       font-size: 9.5px;
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      padding: 8px 15px;
+      padding: 8px 16px;
       text-decoration: none;
       border-radius: 2px;
     }
 
-    /* FULL-VIEWPORT ARCHITECTURAL TOUR MOVIE */
-    .tour-movie-track {
+    /* FULL-SCREEN VIDEO-LIKE CINEMATIC TIMELINE */
+    .film-track {
       position: relative;
-      height: 560vh;
+      height: 520vh;
       width: 100vw;
-      background: #120f0d;
+      background: var(--stone);
     }
-    .tour-sticky-screen {
+    .film-viewport {
       position: sticky;
       top: 0;
       width: 100vw;
@@ -116,26 +116,32 @@
       overflow: hidden;
     }
 
-    .tour-scene {
+    /* Cinematic Camera Stop Frames */
+    .film-shot {
       position: absolute;
       inset: 0;
       background-size: cover;
       background-position: center;
       opacity: 0;
+      transform: scale(1.15);
+      transition: opacity 0.8s var(--ease-cinema), transform 0.85s var(--ease-cinema);
       will-change: transform, opacity;
     }
-    .tour-scene.active { opacity: 1; }
+    .film-shot.active {
+      opacity: 1;
+      transform: scale(1.03);
+    }
 
-    .tour-vignette {
+    .cinematic-vignette {
       position: absolute;
       inset: 0;
       z-index: 3;
-      background: radial-gradient(circle at 50% 48%, rgba(15, 12, 10, 0.14) 0%, rgba(15, 12, 10, 0.62) 100%);
+      background: radial-gradient(circle at 50% 50%, rgba(10, 8, 6, 0.1) 0%, rgba(10, 8, 6, 0.65) 100%);
       pointer-events: none;
     }
 
-    /* Full-Screen Overlay HUD */
-    .tour-hud {
+    /* Floating Cinematic Overlay HUD */
+    .film-hud {
       position: relative;
       z-index: 10;
       width: 100%;
@@ -147,16 +153,15 @@
       pointer-events: none;
     }
 
-    .tour-top-meta {
+    .hud-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
     }
-    .tour-stop-pill {
-      background: rgba(20, 16, 13, 0.65);
+    .stop-indicator {
+      background: rgba(10, 8, 6, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       padding: 6px 14px;
       border-radius: 2px;
       font-size: 9.5px;
@@ -166,36 +171,36 @@
       color: var(--gold);
     }
 
-    .tour-center-copy {
+    .hud-title-box {
       text-align: center;
       max-width: 860px;
       margin: 0 auto;
     }
-    .tour-italic-title {
-      font-size: clamp(3rem, 7.6vw, 6rem);
+    .hud-headline {
+      font-size: clamp(3.2rem, 7.8vw, 6.2rem);
       font-style: italic;
       font-weight: 400;
       line-height: 1.02;
       color: #ffffff;
-      text-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
-      margin-bottom: 10px;
+      text-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
+      margin-bottom: 8px;
     }
-    .tour-desc {
-      font-size: clamp(0.95rem, 1.45vw, 1.12rem);
+    .hud-caption {
+      font-size: clamp(0.95rem, 1.45vw, 1.15rem);
       font-weight: 300;
       color: #ffffff;
       max-width: 580px;
       margin: 0 auto;
-      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
     }
 
-    /* Full-width Interactive Bar for Rooms, Activities, Food & Services */
-    .tour-drawer {
+    /* Bottom Interactive Selection Bar */
+    .hud-drawer {
       pointer-events: auto;
-      background: rgba(20, 16, 13, 0.84);
+      background: rgba(10, 8, 6, 0.86);
       border: 1px solid rgba(255, 255, 255, 0.2);
       backdrop-filter: blur(14px);
-      border-radius: 6px;
+      border-radius: 4px;
       padding: 14px 18px;
       display: flex;
       align-items: center;
@@ -203,15 +208,15 @@
       gap: 16px;
       flex-wrap: wrap;
     }
-    .cat-pills {
+    .category-tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .cpill {
+    .tab-pill {
       background: rgba(255, 255, 255, 0.08);
       color: var(--cream);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 7px 13px;
       border-radius: 2px;
       font-size: 9.5px;
@@ -219,32 +224,33 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
+      transition: all 0.2s;
     }
-    .cpill.active {
+    .tab-pill.active {
       background: var(--gold);
       color: var(--stone);
       border-color: var(--gold);
     }
 
-    .items-strip {
+    .cards-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(180px, 1fr));
       gap: 10px;
       flex: 1 1 540px;
     }
-    .tour-item-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 4px;
-      padding: 9px 12px;
+    .item-mini-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 3px;
+      padding: 8px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    .tour-item-card strong { display: block; font-size: 12px; color: #fff; }
-    .tour-item-card small { display: block; font-size: 10.5px; color: var(--muted); }
-    .tour-item-card button {
+    .item-mini-card strong { display: block; font-size: 12px; color: #fff; }
+    .item-mini-card small { display: block; font-size: 10.5px; color: var(--muted); }
+    .item-mini-card button {
       background: var(--cream);
       color: var(--stone);
       border: none;
@@ -257,12 +263,12 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .tour-item-card button.picked {
+    .item-mini-card button.selected {
       background: var(--gold);
       color: var(--stone);
     }
 
-    .wa-reserve-link {
+    .whatsapp-brief-cta {
       background: var(--cream);
       color: var(--stone);
       text-decoration: none;
@@ -273,70 +279,69 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       white-space: nowrap;
+      transition: background 0.25s;
     }
-    .wa-reserve-link:hover { background: var(--gold); }
+    .whatsapp-brief-cta:hover { background: var(--gold); }
 
     @media (max-width: 900px) {
       .nav-links { display: none; }
-      .items-strip { grid-template-columns: 1fr; }
+      .cards-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header>
     <nav class="nav-links">
-      <a href="#tourTrack" onclick="goToStop(0.05)">Entrance</a>
-      <a href="#tourTrack" onclick="goToStop(0.32)">Lounge &amp; Pool</a>
-      <a href="#tourTrack" onclick="goToStop(0.58)">Rooms</a>
-      <a href="#tourTrack" onclick="goToStop(0.84)">Activities &amp; Dining</a>
+      <a href="#filmTrack" class="nav-stop active" onclick="glideToStop(0.05)">Sanctuary</a>
+      <a href="#filmTrack" class="nav-stop" onclick="glideToStop(0.28)">Lounge</a>
+      <a href="#filmTrack" class="nav-stop" onclick="glideToStop(0.52)">Rooms</a>
+      <a href="#filmTrack" class="nav-stop" onclick="glideToStop(0.78)">The Island</a>
     </nav>
 
-    <a class="brand-center" href="#tourTrack" onclick="goToStop(0)">VAARU SANCTUARY</a>
+    <a class="brand-center" href="#filmTrack" onclick="glideToStop(0)">VAARU SANCTUARY</a>
 
     <div class="header-actions">
-      <button id="autoMovieBtn" class="auto-movie-btn" type="button" onclick="toggleMovie()">Auto Movie: Off</button>
-      <a class="book-top-btn" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20stay%20at%20VAARU%20SANCTUARY." target="_blank">Book Stay</a>
+      <button id="autoMovieBtn" class="movie-play-btn" type="button" onclick="toggleAutoMovie()">Auto Movie: Off</button>
+      <a class="book-btn" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20stay%20at%20VAARU%20SANCTUARY." target="_blank">Book Stay</a>
     </div>
   </header>
 
-  <main id="tourTrack" class="tour-movie-track">
-    <div class="tour-sticky-screen">
-      <!-- Stop 0: Aerial Guesthouse & Lagoon Arrival -->
-      <div class="tour-scene active" data-stop="0" style="background-image:url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1900&q=88')"></div>
-      <!-- Stop 1: Open Architectural Lounge & Doorway View -->
-      <div class="tour-scene" data-stop="1" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1900&q=88')"></div>
-      <!-- Stop 2: Pool Deck, Loungers & Palm Shore -->
-      <div class="tour-scene" data-stop="2" style="background-image:url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1900&q=88')"></div>
-      <!-- Stop 3: Guest Rooms & Suites -->
-      <div class="tour-scene" data-stop="3" style="background-image:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1900&q=88')"></div>
-      <!-- Stop 4: Island Activities, Food & Services -->
-      <div class="tour-scene" data-stop="4" style="background-image:url('https://images.unsplash.com/photo-1573843981883-06b0d12ffa22?auto=format&fit=crop&w=1900&q=88')"></div>
+  <main id="filmTrack" class="film-track">
+    <div class="film-viewport">
+      <!-- Stop 01: Atoll Sanctuary (8e121e27.jpg) -->
+      <div class="film-shot active" data-stop="0" style="background-image:url('image_1.png')"></div>
+      <!-- Stop 02: Architectural Lounge & Threshold (image_6.png) -->
+      <div class="film-shot" data-stop="1" style="background-image:url('image_6.png')"></div>
+      <!-- Stop 03: Beachfront Suite (image_0.png) -->
+      <div class="film-shot" data-stop="2" style="background-image:url('image_0.png')"></div>
+      <!-- Stop 04: Live The Island (archive_ef4363_backup.jpg) -->
+      <div class="film-shot" data-stop="3" style="background-image:url('archive_ef4363_backup.jpg')"></div>
 
-      <div class="tour-vignette"></div>
+      <div class="cinematic-vignette"></div>
 
-      <div class="tour-hud">
-        <div class="tour-top-meta">
-          <span id="stopPill" class="tour-stop-pill">Stop 01 / 05 • Island Arrival</span>
-          <span class="tour-stop-pill" style="color: var(--cream);">Scroll or Play Tour</span>
+      <div class="film-hud">
+        <div class="hud-top">
+          <span id="stopPill" class="stop-indicator">Stop 01 / 04 • Atoll Sanctuary</span>
+          <span class="stop-indicator" style="color: var(--cream);">Smooth Walkthrough</span>
         </div>
 
-        <div class="tour-center-copy">
-          <h1 id="stopTitle" class="tour-italic-title serif">Welcome.</h1>
-          <p id="stopDesc" class="tour-desc">Glide from the turquoise atoll arrival straight through the open villa doors, pool deck, guest rooms, activities, and dining.</p>
+        <div class="hud-title-box">
+          <h1 id="stopTitle" class="hud-headline serif">Welcome.</h1>
+          <p id="stopDesc" class="hud-caption">Approaching the guesthouse shoreline over clear turquoise lagoon water.</p>
         </div>
 
-        <div class="tour-drawer">
-          <div class="cat-pills">
-            <button class="cpill active" data-cat="rooms" type="button" onclick="pickCat('rooms', this)">Rooms</button>
-            <button class="cpill" data-cat="activities" type="button" onclick="pickCat('activities', this)">Activities</button>
-            <button class="cpill" data-cat="food" type="button" onclick="pickCat('food', this)">Food</button>
-            <button class="cpill" data-cat="services" type="button" onclick="pickCat('services', this)">Services</button>
+        <div class="hud-drawer">
+          <div class="category-tabs">
+            <button class="tab-pill active" data-cat="rooms" type="button" onclick="switchCategory('rooms', this)">Rooms</button>
+            <button class="tab-pill" data-cat="activities" type="button" onclick="switchCategory('activities', this)">Activities</button>
+            <button class="tab-pill" data-cat="food" type="button" onclick="switchCategory('food', this)">Food</button>
+            <button class="tab-pill" data-cat="services" type="button" onclick="switchCategory('services', this)">Services</button>
           </div>
 
-          <div id="itemsStrip" class="items-strip"></div>
+          <div id="cardsStrip" class="cards-strip"></div>
 
-          <a id="waStayBtn" class="wa-reserve-link" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20at%20VAARU%20SANCTUARY." target="_blank">
-            WhatsApp (<span id="stayQty">0</span> • $<span id="stayTotal">0</span>)
+          <a id="waCta" class="whatsapp-brief-cta" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20at%20VAARU%20SANCTUARY." target="_blank">
+            WhatsApp (<span id="stayQty">0</span> • $<span id="staySum">0</span>)
           </a>
         </div>
       </div>
@@ -344,43 +349,43 @@
   </main>
 
   <script>
-    const trackEl = document.getElementById('tourTrack');
-    const scenes = document.querySelectorAll('.tour-scene');
+    const track = document.getElementById('filmTrack');
+    const shots = document.querySelectorAll('.film-shot');
     const stopPill = document.getElementById('stopPill');
     const stopTitle = document.getElementById('stopTitle');
     const stopDesc = document.getElementById('stopDesc');
+    const navStops = document.querySelectorAll('.nav-stop');
 
-    const tourStops = [
-      { pill: 'Stop 01 / 05 • Island Arrival', title: 'Welcome.', desc: 'Approaching the guesthouse shoreline over clear turquoise lagoon water.' },
-      { pill: 'Stop 02 / 05 • Villa Lounge & Doors', title: 'Step Inside.', desc: 'Walking through sunlit open doors into warm timber and island breeze.' },
-      { pill: 'Stop 03 / 05 • Pool & Palm Deck', title: "Here you won't count the days.", desc: 'Sun loungers, calm pool water, and palm shade steps from the sand.' },
-      { pill: 'Stop 04 / 05 • Rooms & Suites', title: 'Rest by the Tide.', desc: 'Airy beachfront and garden suites designed for unhurried island nights.' },
-      { pill: 'Stop 05 / 05 • Activities, Food & Services', title: 'Live the Island.', desc: 'Snorkeling & sandbank trips, local food, speedboat transfers & guest care.' }
+    const itinerary = [
+      { pill: 'Stop 01 / 04 • Atoll Sanctuary', title: 'Welcome.', desc: 'Approaching the guesthouse shoreline over clear turquoise lagoon water.' },
+      { pill: 'Stop 02 / 04 • Lounge & Pool', title: 'Step Inside.', desc: 'Entering through sunlit architectural timber doors onto the beach terrace.' },
+      { pill: 'Stop 03 / 04 • Beachfront Suites', title: "Here you won't count the days.", desc: 'Airy wooden coastal rooms with private decks and lagoon views.' },
+      { pill: 'Stop 04 / 04 • Live the Island', title: 'Live the Island.', desc: 'Snorkeling & sandbank trips, local food, speedboat transfers & guest care.' }
     ];
 
     let targetScroll = window.scrollY;
     let smoothScroll = window.scrollY;
-    let autoPlaying = false;
+    let autoMovie = false;
 
-    function toggleMovie() {
-      autoPlaying = !autoPlaying;
+    function toggleAutoMovie() {
+      autoMovie = !autoMovie;
       const btn = document.getElementById('autoMovieBtn');
-      btn.textContent = autoPlaying ? 'Auto Movie: On' : 'Auto Movie: Off';
-      btn.classList.toggle('playing', autoPlaying);
+      btn.textContent = autoMovie ? 'Auto Movie: On' : 'Auto Movie: Off';
+      btn.classList.toggle('playing', autoMovie);
     }
 
-    function goToStop(frac) {
-      const maxY = Math.max(1, trackEl.offsetHeight - window.innerHeight);
-      window.scrollTo({ top: frac * maxY, behavior: 'smooth' });
+    function glideToStop(fraction) {
+      const maxY = Math.max(1, track.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: fraction * maxY, behavior: 'smooth' });
     }
 
-    function updateTour() {
-      const maxY = Math.max(1, trackEl.offsetHeight - window.innerHeight);
-      if (autoPlaying) {
-        targetScroll += 1.45;
+    function refreshTourFilm() {
+      const maxY = Math.max(1, track.offsetHeight - window.innerHeight);
+      if (autoMovie) {
+        targetScroll += 1.4;
         if (targetScroll >= maxY) {
           targetScroll = maxY;
-          autoPlaying = false;
+          autoMovie = false;
           const btn = document.getElementById('autoMovieBtn');
           btn.textContent = 'Auto Movie: Off';
           btn.classList.remove('playing');
@@ -392,32 +397,29 @@
 
       smoothScroll += (targetScroll - smoothScroll) * 0.12;
       const p = Math.min(Math.max(smoothScroll / maxY, 0), 0.9999);
-      const total = tourStops.length;
-      const exact = p * total;
-      const idx = Math.min(total - 1, Math.floor(exact));
-      const localProgress = exact - idx;
+      const total = itinerary.length;
+      const index = Math.min(total - 1, Math.floor(p * total));
 
-      scenes.forEach((sc, i) => {
-        const isCur = i === idx;
-        sc.classList.toggle('active', isCur);
-        if (isCur) {
-          // Smooth architectural dolly zoom into each tour stop
-          const scale = 1.02 + localProgress * 0.16;
-          sc.style.transform = `scale(${scale.toFixed(4)})`;
-        }
+      shots.forEach((shot, i) => {
+        const isCurrent = i === index;
+        shot.classList.toggle('active', isCurrent);
       });
 
-      const curStop = tourStops[idx];
-      stopPill.textContent = curStop.pill;
-      stopTitle.textContent = curStop.title;
-      stopDesc.textContent = curStop.desc;
+      navStops.forEach((link, i) => {
+        link.classList.toggle('active', i === index);
+      });
 
-      requestAnimationFrame(updateTour);
+      const current = itinerary[index];
+      stopPill.textContent = current.pill;
+      stopTitle.textContent = current.title;
+      stopDesc.textContent = current.desc;
+
+      requestAnimationFrame(refreshTourFilm);
     }
 
-    requestAnimationFrame(updateTour);
+    requestAnimationFrame(refreshTourFilm);
 
-    const guesthouseData = {
+    const data = {
       rooms: [
         { id: 'r1', title: 'Beachfront Pool Suite', sub: 'Pool & lagoon view', price: 185 },
         { id: 'r2', title: 'Palm Courtyard Room', sub: 'King bed & patio', price: 145 },
@@ -425,7 +427,7 @@
       ],
       activities: [
         { id: 'a1', title: 'Sandbank & Snorkel', sub: 'Guided reef & sandbar', price: 95 },
-        { id: 'a2', title: 'Sunset Boat Cruise', sub: 'Evening lagoon ride', price: 65 },
+        { id: 'a2', title: 'Sunset Dhoni Cruise', sub: 'Evening lagoon ride', price: 65 },
         { id: 'a3', title: 'Night Reef Torch Trip', sub: 'Marine life after dark', price: 75 }
       ],
       food: [
@@ -440,66 +442,66 @@
       ]
     };
 
-    const pickedStay = new Map();
-    const itemsStrip = document.getElementById('itemsStrip');
-    const stayQtyEl = document.getElementById('stayQty');
-    const stayTotalEl = document.getElementById('stayTotal');
-    const waStayBtn = document.getElementById('waStayBtn');
+    const cart = new Map();
+    const cardsStrip = document.getElementById('cardsStrip');
+    const stayQty = document.getElementById('stayQty');
+    const staySum = document.getElementById('staySum');
+    const waCta = document.getElementById('waCta');
 
-    function refreshStayBag() {
+    function updateCart() {
       let sum = 0;
       const lines = [];
-      pickedStay.forEach((it) => {
+      cart.forEach((it) => {
         sum += it.price;
         lines.push(`- ${it.title} ($${it.price})`);
       });
-      stayQtyEl.textContent = String(pickedStay.size);
-      stayTotalEl.textContent = String(sum);
-      const msg = pickedStay.size
+      stayQty.textContent = String(cart.size);
+      staySum.textContent = String(sum);
+      const msg = cart.size
         ? `Assalaamu Alaikum! I would like to book at VAARU SANCTUARY:\n${lines.join('\n')}\nTotal Estimate: $${sum}`
         : 'Assalaamu Alaikum! I would like to book a stay at VAARU SANCTUARY.';
-      waStayBtn.href = `https://wa.me/9607725955?text=${encodeURIComponent(msg)}`;
+      waCta.href = `https://wa.me/9607725955?text=${encodeURIComponent(msg)}`;
     }
 
-    function drawCatCards(cat) {
-      const list = guesthouseData[cat] || guesthouseData.rooms;
-      itemsStrip.innerHTML = '';
-      list.forEach((it) => {
-        const active = pickedStay.has(it.id);
+    function buildCards(cat) {
+      const items = data[cat] || data.rooms;
+      cardsStrip.innerHTML = '';
+      items.forEach((it) => {
+        const selected = cart.has(it.id);
         const card = document.createElement('div');
-        card.className = 'tour-item-card';
+        card.className = 'item-mini-card';
         card.innerHTML = `
           <div>
             <strong>${it.title} • $${it.price}</strong>
             <small>${it.sub}</small>
           </div>
-          <button type="button" class="${active ? 'picked' : ''}">${active ? 'Added ✓' : 'Add'}</button>
+          <button type="button" class="${selected ? 'selected' : ''}">${selected ? 'Added ✓' : 'Add'}</button>
         `;
         const b = card.querySelector('button');
         b.addEventListener('click', () => {
-          if (pickedStay.has(it.id)) {
-            pickedStay.delete(it.id);
+          if (cart.has(it.id)) {
+            cart.delete(it.id);
             b.textContent = 'Add';
-            b.classList.remove('picked');
+            b.classList.remove('selected');
           } else {
-            pickedStay.set(it.id, it);
+            cart.set(it.id, it);
             b.textContent = 'Added ✓';
-            b.classList.add('picked');
+            b.classList.add('selected');
           }
-          refreshStayBag();
+          updateCart();
         });
-        itemsStrip.appendChild(card);
+        cardsStrip.appendChild(card);
       });
     }
 
-    function pickCat(cat, btnEl) {
-      document.querySelectorAll('.cpill').forEach((p) => p.classList.remove('active'));
+    function switchCategory(cat, btnEl) {
+      document.querySelectorAll('.tab-pill').forEach((p) => p.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
-      drawCatCards(cat);
+      buildCards(cat);
     }
 
-    drawCatCards('rooms');
-    refreshStayBag();
+    buildCards('rooms');
+    updateCart();
   </script>
 </body>
 </html>
